@@ -1,13 +1,14 @@
 package com.espe.meditrack.service;
 
 import com.espe.meditrack.model.Appointment;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
 import java.util.Locale;
 
-
+@Service
 public class AppointmentService {
     private final List<Appointment> appointments = List.of(
             new Appointment(
