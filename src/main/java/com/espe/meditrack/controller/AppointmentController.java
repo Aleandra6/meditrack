@@ -1,0 +1,36 @@
+package com.espe.meditrack.controller;
+
+import com.espe.meditrack.service.AppointmentService;
+import com.espe.meditrack.model.Appointment;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+@RestController
+@RequestMapping("/api/appointments")
+public class AppointmentController {
+    private final AppointmentService appointmentService;
+
+    public AppointmentController(AppointmentService appointmentService) {
+        this.appointmentService = appointmentService;
+    }
+
+    /**
+     * Devuelve únicamente las citas válidas.
+     */
+    @GetMapping
+    public Flux<Appointment> getAppointments() {
+        return appointmentService.getValidAppointments();
+    }
+
+    /**
+     * Busca una cita por su identificador.
+     */
+    @GetMapping("/{id}")
+    public Mono<Appointment> getAppointmentById(@PathVariable String id) {
+        return appointmentService.findById(id);
+    }
+}
